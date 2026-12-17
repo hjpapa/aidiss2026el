@@ -26,3 +26,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# private ops notes (contain other apps' data)
+/docs/migration-report.md
