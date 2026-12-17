@@ -17,6 +17,11 @@ test("a learner can debate without a turn cap and complete evidence-based reflec
   await page.getByRole("button", { name: /하리 · 선택 길잡이/ }).click();
 
   await expect(page.getByRole("heading", { name: /루미와 한 팀이에요/ })).toBeVisible();
+  for (const title of ["나를 잘 기억하는 AI 친구, 대화를 저장해도 될까?", "AI가 친구의 말을 매끄럽게 바꿔 번역해도 될까?", "급식 AI가 예상한 만큼만 반찬을 준비해도 될까?", "학급 AI가 배운 내 그림, 나중에 빼 달라고 해도 될까?"]) {
+    await page.getByRole("radio", { name: title }).check();
+    await page.locator('.stance-options input[value="a"]').check();
+    await expect(page.locator(".opponent-card.is-recommended")).toHaveCount(1);
+  }
   await page.getByRole("radio", { name: /숙제 마감 10분 전/ }).check();
   await page.locator('.stance-options input[value="a"]').check();
   const recommendedOpponent = page.locator(".opponent-card.is-recommended");
@@ -24,6 +29,7 @@ test("a learner can debate without a turn cap and complete evidence-based reflec
   await expect(recommendedOpponent).toContainText("포리");
   await recommendedOpponent.getByRole("radio").check();
   await page.getByRole("button", { name: "펫 토론 시작하기" }).click();
+  await expect(page.getByLabel("내 생각 입력")).toBeVisible();
 
 
   await page.getByRole("button", { name: "AI윤리 펫토론 처음 화면으로" }).click();

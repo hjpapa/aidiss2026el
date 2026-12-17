@@ -1,4 +1,5 @@
 import { byGrade } from "@/data/pets";
+import { EVERYDAY_TOPICS } from "@/data/everyday-topics";
 import type { DebateTopic, TopicId } from "@/types/debate";
 
 export const TOPICS: DebateTopic[] = [
@@ -218,6 +219,7 @@ export const TOPICS: DebateTopic[] = [
       stance_with_reason: byGrade("10개 계정을 누구에게, 얼마나 오래 나누면 좋을까?", "배정·순환·지원 기준을 포함해 현재 입장을 말해 볼래?"),
     },
   },
+  ...EVERYDAY_TOPICS,
 ];
 
 export const TOPIC_BY_ID = Object.fromEntries(TOPICS.map((topic) => [topic.id, topic])) as Record<

@@ -21,6 +21,9 @@ export default defineConfig({
     timeout: 120_000,
     env: {
       APP_MODE: "mock",
+      // Keep automated fixtures and rate-limit buckets out of the live database.
+      SUPABASE_URL: "",
+      SUPABASE_SECRET_KEY: "",
       SESSION_TOKEN_SECRET: "playwright-session-secret-at-least-32-characters",
     },
   },

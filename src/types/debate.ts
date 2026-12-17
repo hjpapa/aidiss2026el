@@ -11,7 +11,11 @@ export type TopicId =
   | "recommendation"
   | "face-attendance"
   | "location-tracking"
-  | "paid-ai-fairness";
+  | "paid-ai-fairness"
+  | "ai-friend-memory"
+  | "ai-translation-voice"
+  | "ai-lunch-prediction"
+  | "ai-class-art";
 export type InitialStance = "a" | "b";
 export type FinalStance = "agree" | "conditional" | "disagree";
 export type SessionStatus = "active" | "ready" | "reflecting" | "completed";

@@ -14,6 +14,10 @@ export const TopicIdSchema = z.enum([
   "face-attendance",
   "location-tracking",
   "paid-ai-fairness",
+  "ai-friend-memory",
+  "ai-translation-voice",
+  "ai-lunch-prediction",
+  "ai-class-art",
 ]);
 export const InitialStanceSchema = z.enum(["a", "b"]);
 export const FinalStanceSchema = z.enum(["agree", "conditional", "disagree"]);

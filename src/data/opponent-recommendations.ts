@@ -33,6 +33,10 @@ export const OPPOSING_PET_PRIORITY = {
     a: ["momo", "duri"],
     b: ["lumi", "duri"],
   },
+  "ai-friend-memory": { a: ["hari", "toto"], b: ["lumi", "duri"] },
+  "ai-translation-voice": { a: ["hari", "pori"], b: ["momo", "lumi"] },
+  "ai-lunch-prediction": { a: ["momo", "hari"], b: ["duri", "lumi"] },
+  "ai-class-art": { a: ["hari", "toto"], b: ["lumi", "duri"] },
 } satisfies Record<TopicId, Record<InitialStance, readonly PetId[]>>;
 
 export function recommendedOpponentPet(
