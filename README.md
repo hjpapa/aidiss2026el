@@ -33,8 +33,8 @@ npm run dev
 `.env.local`에는 다음 서버 전용 값을 설정합니다.
 
 - `OPENAI_API_KEY`: OpenAI 프로젝트 API 키
-- `SUPABASE_URL`: `https://fqbcyornlnxqmchyhlhs.supabase.co`
-- `SUPABASE_SECRET_KEY`: `tcontext` 프로젝트의 서버용 secret key
+- `SUPABASE_URL`: `https://ftvrortfrobyfekmiwve.supabase.co`
+- `SUPABASE_SECRET_KEY`: `dawithstory` 프로젝트의 서버용 secret key
 - `SESSION_TOKEN_SECRET`: 32자 이상의 무작위 값
 - `PARTICIPANT_HASH_PEPPER`: 식별자 해시용 별도 무작위 값
 - `CRON_SECRET`: 만료 데이터 삭제 엔드포인트 보호용 무작위 값
@@ -45,7 +45,7 @@ UI만 빠르게 확인할 때는 `APP_MODE=mock`을 사용하면 OpenAI 호출 �
 
 마이그레이션은 [supabase/migrations](./supabase/migrations) 폴더에 순서대로 정리되어 있습니다. 기존 검증 마이그레이션은 임시 세션으로 예약 펜싱·재시도·성찰 저장을 확인한 뒤 테스트 데이터를 즉시 삭제합니다.
 
-- 기존 `public.teacher_context_submissions`는 변경하지 않습니다.
+- 다윗스토리, TContext, 엘라이와 DB를 공유합니다. 펫토론 작업에서는 `aidiss_` 객체만 변경합니다.
 - 새 객체는 모두 `aidiss_` 접두사를 사용합니다.
 - 새 테이블은 RLS를 켜고 `PUBLIC`, `anon`, `authenticated` 권한을 제거합니다.
 - 앱 서버의 `service_role`만 명시적인 CRUD/RPC 권한을 가집니다.
@@ -54,7 +54,7 @@ UI만 빠르게 확인할 때는 `APP_MODE=mock`을 사용하면 OpenAI 호출 �
 - 완료 후 24시간이 지난 보관 중 토론만 익명 생각 소개 후보로 살펴봅니다.
 - 성찰 글 소개 동의는 `false`가 기본값이고, 동의한 `내 생각과 까닭`만 개인정보 검사를 거쳐 후보에 포함합니다. 안전한 서로 다른 생각이 5개 이상 모여야 소개합니다.
 
-기존 프로젝트이므로 `supabase db reset`을 실행하지 마세요. 연결된 프로젝트 ref가 `fqbcyornlnxqmchyhlhs`인지 확인한 뒤 아직 적용되지 않은 `aidiss_` 마이그레이션만 순서대로 적용합니다.
+운영 프로젝트는 `dawithstory`(`ftvrortfrobyfekmiwve`)입니다. 2026-12-17에 기존 펫토론 테이블 6개와 함수 9개를 옮겼습니다. 12개 주제 제약 조건도 적용돼 있습니다. 공유 DB에서는 `supabase db reset`을 실행하지 마세요. 각 앱의 마이그레이션 이력이 따로 있으므로 운영 DB의 실제 구조를 대조한 뒤 새로운 `aidiss_` 변경만 적용합니다.
 
 ## 안전·개인정보 설계
 
